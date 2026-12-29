@@ -49,3 +49,5 @@ The honest state of the evidence in this repository, so nobody has to infer it.
 | A task set hard enough to separate strong models | Sonnet and Opus score 6 of 6 in both conditions |
 
 If you fill one of these, the table says so under your name.
+
+The study designed to close the first four, written before it runs: [PRE-REGISTRATION.md](PRE-REGISTRATION.md).

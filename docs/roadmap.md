@@ -26,7 +26,7 @@
 - Let CI record evidence and `passing` transitions directly, so no human or agent writes them by hand.
 - Support several features per ledger, with dependencies.
 - Add a second stack and adapters only with explicit platform coverage and maintained fixtures.
-- Extend the evaluation: other vendors' agents, at least five runs per cell, an ablation separating claims and routes from gates, and held-out tasks by other authors.
+- Extend the evaluation: other vendors' agents, at least five runs per cell, an ablation separating claims and routes from gates, and held-out tasks by other authors. Designed in [evals/PRE-REGISTRATION.md](../evals/PRE-REGISTRATION.md) and not yet run; the one part it does not solve is tasks by other authors.
 - Publish independent case studies, a support policy and measured adoption outcomes.
 
 These are pending. This release does not claim universal project diagnosis, production security or improved model performance. Stars and clones are discovery signals; successful independent use is the first product milestone.

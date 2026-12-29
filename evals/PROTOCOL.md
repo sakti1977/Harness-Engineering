@@ -2,7 +2,7 @@
 
 How to run an evaluation in this repository so the numbers can sit beside everybody else's. The same protocol applies whether you maintain this kit or have never seen it before. If a run was done differently, say so in the submission and it is published with that noted.
 
-Results live in [RESULTS.md](RESULTS.md). Submit with the [evaluation results issue template](https://github.com/sakti1977/Harness-Engineering/issues/new?template=eval-results.yml).
+Results live in [RESULTS.md](RESULTS.md). Submit with the [evaluation results issue template](https://github.com/sakti1977/Harness-Engineering/issues/new?template=eval-results.yml). The design of the next study, written before it runs, is in [PRE-REGISTRATION.md](PRE-REGISTRATION.md).
 
 ## What a submission is
 
