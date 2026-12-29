@@ -58,6 +58,27 @@ class HarnessTests(unittest.TestCase):
             problems = runner.coverage_problems(MANIFEST)
         self.assertEqual(problems, ["UNCOVERED NEW_GATE_DENIED: add a defect fixture that makes a gate emit it"])
 
+    def test_new_code_without_a_reference_row_is_undocumented(self):
+        with patch.object(runner, "gate_codes", return_value=runner.gate_codes() | {"NEW_GATE_DENIED"}):
+            problems = runner.documentation_problems()
+        self.assertEqual(problems, ["UNDOCUMENTED NEW_GATE_DENIED: add a row to docs/failure-codes.md"])
+
+    def test_a_longer_code_does_not_satisfy_a_shorter_one(self):
+        # CHECKPOINT_OVERCLAIMED must not count as documenting CHECKPOINT_OVERCLAIM.
+        with patch.object(runner, "gate_codes", return_value={"CHECKPOINT_OVERCLAIM"}):
+            reference = ROOT / "docs/failure-codes.md"
+            original = reference.read_text(encoding="utf-8")
+            try:
+                reference.write_text(original.replace("CHECKPOINT_OVERCLAIM", "CHECKPOINT_OVERCLAIMED"),
+                                     encoding="utf-8")
+                problems = runner.documentation_problems()
+            finally:
+                reference.write_text(original, encoding="utf-8")
+        self.assertEqual(problems, ["UNDOCUMENTED CHECKPOINT_OVERCLAIM: add a row to docs/failure-codes.md"])
+
+    def test_the_reference_documents_every_code(self):
+        self.assertEqual(runner.documentation_problems(), [])
+
     def test_every_gate_needs_a_clean_fixture(self):
         without_clean_session = [e for e in MANIFEST if not (e["gate"] == "session" and not e["expect"])]
         self.assertIn("NO_CLEAN_FIXTURE session: add a clean entry that this gate passes",

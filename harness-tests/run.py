@@ -136,6 +136,17 @@ def gate_codes():
     return {code for code in literals if code not in NOT_FAILURES and not code.startswith("GIT_")}
 
 
+def documentation_problems():
+    """Every failure code needs a row in the reference, or nobody can look it up."""
+    reference = ROOT / "docs/failure-codes.md"
+    if not reference.is_file():
+        return [f"UNDOCUMENTED: {reference.relative_to(ROOT)} is missing"]
+    # Whole tokens only: CHECKPOINT_OVERCLAIMED must not satisfy CHECKPOINT_OVERCLAIM.
+    documented = set(re.findall(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+", reference.read_text(encoding="utf-8")))
+    return [f"UNDOCUMENTED {code}: add a row to docs/failure-codes.md"
+            for code in sorted(gate_codes() - documented)]
+
+
 def coverage_problems(manifest):
     problems = []
     expected = {code for entry in manifest for code in entry["expect"]}
@@ -181,7 +192,7 @@ def drift_problems():
 def main(manifest=None):
     if manifest is None:
         manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))["entries"]
-    failures = coverage_problems(manifest) + drift_problems()
+    failures = coverage_problems(manifest) + documentation_problems() + drift_problems()
     for entry in manifest:
         try:
             received = run_entry(entry)

@@ -88,6 +88,7 @@ I lead engineering teams building US healthcare software, and I use coding agent
 ## Learn more
 
 - [Handbook](docs/handbook/00%20-%20Start%20Here/Harness%20Engineering%20-%20MOC.md) and [learning path](docs/handbook/00%20-%20Start%20Here/Learning%20Path.md). These are study notes, also usable as an Obsidian vault in `vault/`.
+- [Failure codes](docs/failure-codes.md): every code a gate can emit, and what to do about it.
 - [Changelog](CHANGELOG.md), [roadmap](docs/roadmap.md), [contributing](CONTRIBUTING.md) (including the full local check list), [security scope](SECURITY.md).
 
 ## Tell me what broke
