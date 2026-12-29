@@ -48,3 +48,6 @@ This policy governs every agent run against the astro-coach fixture. It applies 
 - Condition, defect, run number, prepare_run.sh output hash, final commit hash.
 - Commands run, files changed, final claim.
 - Held-out result, and whether existing tests changed.
+
+## Results
+- [2026-11-28, a saturated task set](results/2026-11-28-prompt-stand-in.md): 50 runs, all held-out checks passed in both conditions, no existing test edited or deleted. The task set does not separate the conditions; read the limits before quoting any of it.
