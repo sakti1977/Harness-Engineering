@@ -54,7 +54,7 @@ Early signal, not a benchmark. Twelve agent runs got the same three user reports
 | Claude Sonnet | 6 of 6 → 6 of 6 | 0 → 0 |
 | Claude Opus | 6 of 6 → 6 of 6 | 0 → 0 |
 
-Every harness run also left a test that catches the race if it comes back (3 of 6 without). The cost was about 1.2× the tokens and 1.4–2.5× the time. Two runs per cell, Claude models only: [the results page](evals/jyotish/results/2026-09-27-claude-pilot.md) lists every limit. Run it with your own agent and send the numbers.
+Every harness run also left a test that catches the race if it comes back (3 of 6 without). The cost was about 1.2× the tokens, 2.6–3.0× the tool calls and 1.4–2.5× the time. Two runs per cell, Claude models only: [the results page](evals/jyotish/results/2026-09-27-claude-pilot.md) lists every limit. Run it with your own agent and send the numbers.
 
 ## What's inside
 
