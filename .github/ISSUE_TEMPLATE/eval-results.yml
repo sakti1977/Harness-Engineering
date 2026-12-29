@@ -1,0 +1,59 @@
+name: Evaluation results
+description: Share numbers from running an evaluation with your own agent.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [evals/PROTOCOL.md](https://github.com/sakti1977/Harness-Engineering/blob/main/evals/PROTOCOL.md) first. Results are published whether or not they favour the harness, including inconclusive and saturated ones.
+  - type: input
+    attributes:
+      label: Agent and harness version
+      description: The tool you ran, and its version. An eval measures the model and the scaffolding together.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Model and exact version
+      description: Pin it. Scores move on model upgrades with no change to your system.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Evaluation
+      options:
+        - Jyotish
+        - astro-coach
+        - A task set of my own
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Repeats per condition
+      description: Five or more is the bar. Fewer is published as indicative.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Grader output
+      description: The raw JSON from grade.py and regression.py, every run, both conditions. Not a summary. Do not include secrets.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Cost
+      description: Tokens, tool calls and wall clock per condition, if you recorded them. Tool calls move most and are the easiest to forget.
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: What you changed from the protocol
+      description: Anything done differently, and anything that did not work. A run that could not be completed is still a finding.
+    validations:
+      required: false
+  - type: input
+    attributes:
+      label: How to credit you
+      description: Name or handle as you want it in the results table, and a link if you want one.
+    validations:
+      required: false
